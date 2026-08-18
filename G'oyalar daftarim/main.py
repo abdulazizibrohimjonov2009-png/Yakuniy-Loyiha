@@ -51,7 +51,7 @@ def goya_qoshish():
     turkum = input("Turkumini kiriting (masalan: Biznes, Loyiha, Shaxsiy): ").strip()
 
     if not sarlavha or not matn or not turkum:
-        print("⚠️ Barcha maydonlarni to'ldirish shart!\n")
+        print(" Barcha maydonlarni to'ldirish shart!\n")
         return
 
     connection = db_ulanish()
@@ -121,7 +121,7 @@ def goya_qidirish():
             sql = "SELECT id, sarlavha, matn, turkum, created_at FROM goyalar WHERE turkum LIKE %s"
             cursor.execute(sql, (f"%{turkum}%",))
         else:
-            print("⚠️ Noto'g'ri tanlov!\n")
+            print(" Noto'g'ri tanlov!\n")
             return
 
         natijalar = cursor.fetchall()
@@ -166,9 +166,9 @@ def asosiy():
         elif tanlov == "3":
             goya_qidirish()
         elif tanlov == "0":
-            print("👋 Dastur yakunlandi. Xayr!")
+            print("👋 Dastur yakunlandi!")
             break
         else:
-            print("⚠️ Noto'g'ri tanlov, qaytadan urinib ko'ring.\n")
+            print(" Noto'g'ri tanlov, qaytadan urinib ko'ring.\n")
 if __name__ == "__main__":
     asosiy()
